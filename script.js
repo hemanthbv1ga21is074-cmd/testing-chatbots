@@ -498,7 +498,7 @@
   }
 
   function showGarudaHero() {
-    if (garudaHero) garudaHero.classList.remove('is-compact');
+    if (garudaHero) garudaHero.classList.remove('is-compact', 'is-scroll-hidden');
     const toggleBtn = document.getElementById('ssmrvSplitToggle');
     if (toggleBtn) toggleBtn.textContent = '▾';
     setHeroGarudaPose('welcome');
@@ -673,6 +673,17 @@
           else setHeroGarudaPose('welcome');
         }
       });
+    }
+
+    if (chatMessages) {
+      chatMessages.addEventListener('scroll', () => {
+        if (!garudaHero) return;
+        if (chatMessages.scrollTop > 24) {
+          garudaHero.classList.add('is-scroll-hidden');
+        } else if (chatMessages.scrollTop <= 8) {
+          garudaHero.classList.remove('is-scroll-hidden');
+        }
+      }, { passive: true });
     }
 
     // Playground Demo API
@@ -1059,6 +1070,104 @@
     scrollToBottom();
   }
 
+  const NMKRV_DEPT_LINK_ENTRIES = [
+    ['M.Sc. Data Science', 'https://nmkrv.edu.in/pg-programmes/m-sc-data-science/'],
+    ['M.Sc. Chemistry', 'https://nmkrv.edu.in/pg-programmes/m-sc-chemistry/'],
+    ['M.Sc. Mathematics', 'https://nmkrv.edu.in/pg-programmes/m-sc-mathematics/'],
+    ['M.Sc. Biotechnology', 'https://nmkrv.edu.in/msc-biotechnology/'],
+    ['M.A. Journalism & Mass Communication', 'https://nmkrv.edu.in/ma-journalism-mass-communication/'],
+    ['Physical & Chemical Sciences', 'https://nmkrv.edu.in/science/'],
+    ['Computer Applications', 'https://nmkrv.edu.in/bca/'],
+    ['Computer Science', 'https://nmkrv.edu.in/science/cs/'],
+    ['Life Sciences', 'https://nmkrv.edu.in/science/'],
+    ['Optional English', 'https://nmkrv.edu.in/humanities/optional-english/'],
+    ['Optional Kannada', 'https://nmkrv.edu.in/humanities/optional-kannada/'],
+    ['B.Sc. B.Ed.', 'https://nmkrv.edu.in/bsc-bed/'],
+    ['B.A. B.Ed.', 'https://nmkrv.edu.in/b-a-bed/'],
+    ['Biotechnology', 'https://nmkrv.edu.in/science/biotechnology/'],
+    ['Chemistry', 'https://nmkrv.edu.in/science/chemistry/'],
+    ['Mathematics', 'https://nmkrv.edu.in/science/maths/'],
+    ['Physics', 'https://nmkrv.edu.in/science/physics/'],
+    ['Botany', 'https://nmkrv.edu.in/science/botany/'],
+    ['Zoology', 'https://nmkrv.edu.in/science/zoology/'],
+    ['Commerce', 'https://nmkrv.edu.in/commerce/'],
+    ['Management', 'https://nmkrv.edu.in/management/'],
+    ['Humanities', 'https://nmkrv.edu.in/humanities/'],
+    ['Journalism', 'https://nmkrv.edu.in/humanities/journalism/'],
+    ['Economics', 'https://nmkrv.edu.in/humanities/economics/'],
+    ['History', 'https://nmkrv.edu.in/humanities/history/'],
+    ['Sociology', 'https://nmkrv.edu.in/humanities/sociology/'],
+    ['English', 'https://nmkrv.edu.in/language/english/'],
+    ['Kannada', 'https://nmkrv.edu.in/language/kannada/'],
+    ['Hindi', 'https://nmkrv.edu.in/language/hindi/'],
+    ['Sanskrit', 'https://nmkrv.edu.in/language/sanskrit/'],
+    ['Sciences', 'https://nmkrv.edu.in/science/'],
+    ['Science', 'https://nmkrv.edu.in/science/'],
+    ['M.Com.', 'https://nmkrv.edu.in/pg-programmes/m-com/'],
+    ['B.Com.', 'https://nmkrv.edu.in/commerce/'],
+    ['B.Sc.', 'https://nmkrv.edu.in/science/'],
+    ['BBA', 'https://nmkrv.edu.in/management/'],
+    ['BCA', 'https://nmkrv.edu.in/bca/'],
+    ['Ph.D.', 'https://nmkrv.edu.in/phd-programme/']
+  ];
+  const NMKRV_DEPT_URL_MAP = Object.create(null);
+  NMKRV_DEPT_LINK_ENTRIES.forEach(([k, v]) => { NMKRV_DEPT_URL_MAP[k.toLowerCase()] = v; });
+  const NMKRV_DEPT_REGEX = new RegExp(
+    '(^|[^A-Za-z0-9])(' +
+      NMKRV_DEPT_LINK_ENTRIES.map(([k]) => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') +
+    ')(?=$|[^A-Za-z0-9])',
+    'gi'
+  );
+
+  function linkifyDepartmentWords(bubbleEl) {
+    if (!bubbleEl || typeof document.createTreeWalker !== 'function') return;
+    const walker = document.createTreeWalker(bubbleEl, NodeFilter.SHOW_TEXT, null);
+    const textNodes = [];
+    let n;
+    while ((n = walker.nextNode())) {
+      const parent = n.parentElement;
+      if (!parent) continue;
+      if (parent.closest('a, button, code, script, style, .ssmrv-source-link, .ssmrv-visit-website-btn')) continue;
+      if (n.nodeValue && NMKRV_DEPT_REGEX.test(n.nodeValue)) {
+        NMKRV_DEPT_REGEX.lastIndex = 0;
+        textNodes.push(n);
+      }
+    }
+    textNodes.forEach(tn => {
+      const txt = tn.nodeValue;
+      const frag = document.createDocumentFragment();
+      let lastIdx = 0;
+      NMKRV_DEPT_REGEX.lastIndex = 0;
+      let m;
+      while ((m = NMKRV_DEPT_REGEX.exec(txt)) !== null) {
+        const prefix = m[1] || '';
+        const word = m[2];
+        const wordStart = m.index + prefix.length;
+        if (wordStart > lastIdx) {
+          frag.appendChild(document.createTextNode(txt.slice(lastIdx, wordStart)));
+        }
+        const url = NMKRV_DEPT_URL_MAP[word.toLowerCase()];
+        if (url) {
+          const a = document.createElement('a');
+          a.href = url;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          a.className = 'nmkrv-inline-dept-link';
+          a.title = `Open official NMKRV ${word} page`;
+          a.textContent = word;
+          frag.appendChild(a);
+        } else {
+          frag.appendChild(document.createTextNode(word));
+        }
+        lastIdx = wordStart + word.length;
+      }
+      if (lastIdx < txt.length) {
+        frag.appendChild(document.createTextNode(txt.slice(lastIdx)));
+      }
+      if (tn.parentNode) tn.parentNode.replaceChild(frag, tn);
+    });
+  }
+
   function appendBotMessage(html, pageUrl = null, opts = {}) {
     const rvLogoSrc = getRvLogoUrl();
     const gBase = getGarudaBaseUrl();
@@ -1098,6 +1207,7 @@
       </div>
     `;
     chatMessages.appendChild(msgEl);
+    linkifyDepartmentWords(msgEl.querySelector('.ssmrv-message-bubble'));
     setHeaderGarudaMood(mood);
     if (!opts.restored && garudaHero && !garudaHero.classList.contains('is-dismissed')) {
       setHeroGarudaPose(mood);
