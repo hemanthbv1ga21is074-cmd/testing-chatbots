@@ -173,21 +173,19 @@
         <button type="button" class="ssmrv-welcome-close" id="ssmrvPromptClose" title="Dismiss" aria-label="Dismiss greeting">&times;</button>
       </div>
 
-      <!-- Design C: Mascot ID Card Launcher -->
-      <button type="button" class="ssmrv-chat-trigger dc-idcard-launcher" id="ssmrvTrigger" title="Chat with Garuda — NMKRV Assistant" aria-label="Open NMKRV chatbot" aria-expanded="false">
-        <span class="dc-idcard-top">
-          <span class="dc-online-dot"></span>
-          <span>GARUDA AI</span>
+      <!-- Circular Garuda Mascot FAB Launcher -->
+      <button type="button" class="ssmrv-chat-trigger nmkrv-circular-fab" id="ssmrvTrigger" title="Chat with Garuda — NMKRV Assistant" aria-label="Open NMKRV chatbot" aria-expanded="false">
+        <img src="${garudaBase}maroon-peek.png" alt="" aria-hidden="true" class="nmkrv-fab-peek-img">
+        <span class="nmkrv-fab-inner">
+          <img src="${garudaBase}av-maroon-welcome.png" alt="Garuda Mascot" class="nmkrv-fab-avatar" id="ssmrvSidekickImg" onerror="this.onerror=null;this.src='${rvLogoSrc}';">
         </span>
+        <span class="nmkrv-fab-online-dot" aria-hidden="true"></span>
         <span class="ssmrv-trigger-badge" id="ssmrvFabBadge">1</span>
-        <img src="${garudaBase}maroon-welcome.png" alt="Garuda Mascot" class="dc-idcard-img" id="ssmrvSidekickImg" onerror="this.onerror=null;this.src='${rvLogoSrc}';">
-        <span class="dc-idcard-cta">Ask Garuda &rarr;</span>
-        <span class="ssmrv-fab-close-pill">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <span class="nmkrv-fab-close-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
             <line x1="18" y1="6" x2="6" y2="18"></line>
             <line x1="6" y1="6" x2="18" y2="18"></line>
           </svg>
-          Close
         </span>
       </button>
 
