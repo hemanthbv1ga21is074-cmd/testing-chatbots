@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🦅 Garuda Mascot Studio — NMKRV College (Autonomous) Chatbot Playground</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=30001">
+  <style>
+    body.pg-body {
+      margin: 0;
+      min-height: 100dvh;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at 12% 16%, rgba(122, 28, 62, 0.28), transparent 45%),
+                  radial-gradient(circle at 80% 82%, rgba(243, 183, 67, 0.16), transparent 48%),
+                  #0d1728;
+      color: #f8fafc;
+      padding: 24px;
+      box-sizing: border-box;
+    }
+    .pg-shell {
+      width: 100%;
+      max-width: 100%;
+      min-inline-size: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding-bottom: 120px;
+    }
+    @media (min-width: 1024px) {
+      .pg-shell {
+        max-width: calc(100% - 455px);
+        padding-bottom: 16px;
+      }
+    }
+    .pg-safety-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(122, 28, 62, 0.28);
+      border: 1px solid rgba(243, 183, 67, 0.55);
+      color: #fde68a;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .pg-header h1 {
+      margin: 8px 0 6px 0;
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: -0.6px;
+      color: #ffffff;
+    }
+    .pg-header p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.55;
+      color: #cbd5e1;
+      max-width: 680px;
+    }
+    .pg-card {
+      background: rgba(23, 40, 68, 0.8);
+      border: 1px solid rgba(243, 183, 67, 0.24);
+      border-radius: 18px;
+      padding: 18px 20px;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+    .pg-card h2 {
+      margin: 0 0 12px 0;
+      font-size: 12.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: #f3b743;
+    }
+    .pose-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (max-width: 640px) {
+      .pose-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .pose-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+      padding: 12px 10px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(13, 23, 40, 0.74);
+      color: #f8fafc;
+      font-family: inherit;
+      cursor: pointer;
+      transition: transform 0.2s cubic-bezier(0.34,1.56,0.64,1), border-color 0.2s, background-color 0.2s;
+    }
+    .pose-card:hover {
+      transform: translateY(-3px);
+      border-color: #f3b743;
+      background: rgba(122, 28, 62, 0.26);
+    }
+    .pose-card:active { transform: scale(0.96); }
+    .pose-thumb {
+      height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .pose-thumb img {
+      max-height: 80px;
+      max-width: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 6px 12px rgba(0,0,0,0.35));
+    }
+    .pose-title { font-size: 12.5px; font-weight: 800; color: #ffffff; }
+    .pose-sub { font-size: 11px; color: #cbd5e1; line-height: 1.3; }
+    .pg-controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+    .pg-pill-btn {
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(13, 23, 40, 0.85);
+      color: #e2e8f0;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 0.2s, background-color 0.2s, transform 0.15s;
+    }
+    .pg-pill-btn:hover { border-color: #f3b743; background: rgba(122, 28, 62, 0.35); transform: translateY(-1px); }
+    .pg-pill-btn:focus-visible, .pose-card:focus-visible {
+      outline: 2px solid #f3b743;
+      outline-offset: 2px;
+    }
+    .pg-range-slider {
+      --slider-track-size: 0.45rem;
+      --slider-thumb-size: 1.15rem;
+      --slider-track-radius: 999px;
+      --slider-thumb-radius: 50%;
+      --slider-track-color: #475569;
+      --slider-fill-color: #7a1c3e;
+      --slider-thumb-color: #f3b743;
+      --slider-direction: to right;
+      --attr-min: 0.8;
+      --attr-max: 1.45;
+      --control-value: 1;
+      --slider-progress: calc((var(--control-value) - var(--attr-min)) / (var(--attr-max) - var(--attr-min)) * 100%);
+      appearance: none;
+      inline-size: 165px;
+      block-size: 2.25rem;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+    }
+    .pg-range-slider::-webkit-slider-runnable-track {
+      block-size: var(--slider-track-size);
+      border-radius: var(--slider-track-radius);
+      background: linear-gradient(var(--slider-direction), var(--slider-fill-color) var(--slider-progress), var(--slider-track-color) var(--slider-progress));
+    }
+    .pg-range-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      inline-size: var(--slider-thumb-size);
+      block-size: var(--slider-thumb-size);
+      margin-block-start: calc((var(--slider-track-size) - var(--slider-thumb-size)) / 2);
+      border: 2px solid #ffffff;
+      border-radius: var(--slider-thumb-radius);
+      background: var(--slider-thumb-color);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    }
+    .pg-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 12.5px;
+    }
+    .pg-links a { color: #f3b743; text-decoration: none; font-weight: 700; }
+    .pg-links a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body class="pg-body">
+  <main class="pg-shell">
+    <div class="pg-header">
+      <div class="pg-safety-badge">🦅 Design C Approved · Maroon &amp; Gold Varsity Garuda · NMKRV College (Autonomous)</div>
+      <h1>🦅 Garuda Mascot Studio — NMKRV College (Autonomous)</h1>
+      <p>Featuring your approved <strong>Design C (Mascot ID Card Launcher + Spotlight Bento Cards)</strong> paired with <strong>Outfit A (Maroon &amp; Gold Varsity Garuda)</strong> across DST-FIST Science, M.Sc Data Science, Integrated B.Ed., DISHA Placements, and 116+ verified faculty profiles.</p>
+    </div>
+
+    <section class="pg-card">
+      <h2>Visual Pose &amp; Mood Gallery (Click Any Pose to Test Live)</h2>
+      <div class="pose-grid">
+        <button type="button" class="pose-card" data-pose-mood="welcome" data-pose-query="Show all programmes">
+          <div class="pose-thumb"><img src="assets/garuda/maroon-welcome.png" alt="Maroon Varsity Welcome"></div>
+          <div class="pose-title">Maroon Varsity Welcome</div>
+          <div class="pose-sub">ID Card &amp; Spotlight Bento Hero</div>
+        </button>
+        <button type="button" class="pose-card" data-pose-mood="thumbsup" data-pose-query="What are DISHA placements?">
+          <div class="pose-thumb"><img src="assets/garuda/maroon-thumbsup.png" alt="Maroon Thumbs Up"></div>
+          <div class="pose-title">Thumbs-Up</div>
+          <div class="pose-sub">DISHA Placements &amp; Admissions</div>
+        </button>
+        <button type="button" class="pose-card" data-pose-mood="laptop" data-pose-query="who is principal">
+          <div class="pose-thumb"><img src="assets/garuda/maroon-laptop.png" alt="Maroon Laptop"></div>
+          <div class="pose-title">Scholar &amp; Laptop</div>
+          <div class="pose-sub">116+ Faculty &amp; M.Sc Data Science</div>
+        </button>
+        <button type="button" class="pose-card" data-pose-mood="thinking" data-pose-query="how to reach campus metro map">
+          <div class="pose-thumb"><img src="assets/garuda/maroon-thinking.png" alt="Maroon Thinking"></div>
+          <div class="pose-title">Thinking Pose</div>
+          <div class="pose-sub">Jayanagar Directions &amp; FAQs</div>
+        </button>
+        <button type="button" class="pose-card" data-pose-cheer="1">
+          <div class="pose-thumb"><img src="assets/garuda/maroon-peek.png" alt="Maroon Cheer"></div>
+          <div class="pose-title">Cheer &amp; High-Five</div>
+          <div class="pose-sub">Tap Garuda for NMKRV cheer</div>
+        </button>
+        <button type="button" class="pose-card" data-pose-mood="laptop" data-pose-query="Tell me about IQAC and research">
+          <div class="pose-thumb"><img src="assets/garuda/outfit-nmkrv-maroon.png" alt="NMKRV Maroon Outfit"></div>
+          <div class="pose-title">DST-FIST Research</div>
+          <div class="pose-sub">₹1.1 Cr Science &amp; DBT-STAR</div>
+        </button>
+      </div>
+    </section>
+
+    <section class="pg-card">
+      <h2>✨ Animation Showcase (See All 6 Live)</h2>
+      <div class="pg-controls-row">
+        <button type="button" class="pg-pill-btn" id="pgPlayAllAnims" style="background:linear-gradient(135deg,#7a1c3e,#581838);border-color:rgba(243,183,67,0.55);font-weight:700;">🎬 Play All 6 Animations Tour</button>
+        <button type="button" class="pg-pill-btn" data-anim-demo="peek">1️⃣ ID Card Hop</button>
+        <button type="button" class="pg-pill-btn" data-anim-demo="pose">2️⃣ Pose Morphing</button>
+        <button type="button" class="pg-pill-btn" data-anim-demo="tilt">3️⃣ 3D Bento Parallax Tilt</button>
+        <button type="button" class="pg-pill-btn" data-anim-demo="swoop">4️⃣ Swoop Open / Minimize</button>
+        <button type="button" class="pg-pill-btn" data-anim-demo="typing">5️⃣ Thinking Dots &amp; Hint</button>
+        <button type="button" class="pg-pill-btn" data-anim-demo="spark">6️⃣ Milestone Sparkle Burst</button>
+      </div>
+    </section>
+
+    <section class="pg-card">
+      <h2>Live Mascot Controls &amp; Real NMKRV College Queries</h2>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;font-size:13px;color:#e2e8f0;">
+        <label for="pgScaleSlider" style="cursor:pointer;">🎚️ <strong>Garuda Icon &amp; Mascot Size</strong> (Auto-Responsive + Manual Scale)</label>
+        <span id="pgScaleReadout" style="font-weight:700;color:#f3b743;">1.00× (M)</span>
+      </div>
+      <div class="pg-controls-row" style="margin-bottom:12px;align-items:center;">
+        <input type="range" class="pg-range-slider" id="pgScaleSlider" min="0.80" max="1.45" step="0.02" value="1" aria-valuetext="1.00× (M)">
+        <button type="button" class="pg-pill-btn" data-scale-preset="0.86">S · 0.86×</button>
+        <button type="button" class="pg-pill-btn" data-scale-preset="1">M · 1.0× Auto</button>
+        <button type="button" class="pg-pill-btn" data-scale-preset="1.2">L · 1.2×</button>
+        <button type="button" class="pg-pill-btn" data-scale-preset="1.38">XL · 1.38×</button>
+        <button type="button" class="pg-pill-btn" id="pgPreviewFabScale">👁️ View Closed ID Card</button>
+      </div>
+      <div class="pg-controls-row" style="margin-bottom:10px;">
+        <button type="button" class="pg-pill-btn" id="pgShowHero">🦅 Expand Spotlight Bento</button>
+        <button type="button" class="pg-pill-btn" id="pgCheerBtn">🙌 High-Five Garuda</button>
+        <button type="button" class="pg-pill-btn" id="pgResetCache">🧹 Reset Chat &amp; Cache</button>
+      </div>
+      <div class="pg-controls-row">
+        <button type="button" class="pg-pill-btn" data-pg-query="who is principal">👩‍🏫 Principal Dr. R. Suchithra</button>
+        <button type="button" class="pg-pill-btn" data-pg-query="Tell me about IQAC and research">🔬 DST-FIST &amp; Research</button>
+        <button type="button" class="pg-pill-btn" data-pg-query="Tell me about M.Sc Data Science">💻 M.Sc Data Science</button>
+        <button type="button" class="pg-pill-btn" data-pg-query="What are DISHA placements?">💼 DISHA Placements</button>
+        <button type="button" class="pg-pill-btn" data-pg-query="bca hod faculty">👨‍🏫 BCA &amp; CS Faculty</button>
+      </div>
+    </section>
+
+    <div class="pg-links">
+      <a href="index.html">↗ Open NMKRV Demo Page (index.html)</a>
+      <a href="mascot-designs.html">🎨 Open NMKRV Design Gallery (mascot-designs.html)</a>
+    </div>
+  </main>
+
+  <script>
+    window.ssmrvChatbotSettings = {
+      logoUrl: 'assets/logo.png',
+      rvLogoUrl: 'assets/rv-logo.png',
+      wpRestUrl: '/wp-json/nmkrv-chatbot/v1',
+      vercelUrl: '',
+      instituteId: 'NMKRV'
+    };
+  </script>
+  <script src="telemetry.js"></script>
+  <script src="chatbot-data.js"></script>
+  <script src="script.js?v=30001"></script>
+  <script>
+    const pgScaleSliderEl = document.getElementById('pgScaleSlider');
+    function syncPgSliderVars(el) {
+      if (!el) return;
+      el.style.setProperty('--attr-min', el.min || '0.80');
+      el.style.setProperty('--attr-max', el.max || '1.45');
+      el.style.setProperty('--control-value', el.value);
+    }
+    syncPgSliderVars(pgScaleSliderEl);
+
+    window.addEventListener('load', () => {
+      syncPgSliderVars(pgScaleSliderEl);
+      setTimeout(() => {
+        if (window.nmkrvPlayground) window.nmkrvPlayground.open();
+      }, 350);
+    });
+
+    document.querySelectorAll('.pose-card').forEach(card => {
+      card.addEventListener('click', () => {
+        if (!window.nmkrvPlayground) return;
+        if (card.dataset.poseCheer) {
+          window.nmkrvPlayground.cheer();
+          return;
+        }
+        if (card.dataset.poseMood) {
+          window.nmkrvPlayground.setPose(card.dataset.poseMood);
+        }
+        if (card.dataset.poseQuery) {
+          window.nmkrvPlayground.askSample(card.dataset.poseQuery);
+        }
+      });
+    });
+
+    if (pgScaleSliderEl) {
+      pgScaleSliderEl.addEventListener('input', (e) => {
+        syncPgSliderVars(e.target);
+        if (window.nmkrvPlayground) window.nmkrvPlayground.setScale(e.target.value, true);
+      });
+    }
+    document.querySelectorAll('[data-scale-preset]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (window.nmkrvPlayground) window.nmkrvPlayground.setScale(btn.dataset.scalePreset, true);
+        syncPgSliderVars(pgScaleSliderEl);
+      });
+    });
+    document.getElementById('pgPreviewFabScale').addEventListener('click', () => {
+      if (window.nmkrvPlayground) window.nmkrvPlayground.close();
+    });
+    document.getElementById('pgShowHero').addEventListener('click', () => {
+      if (window.nmkrvPlayground) window.nmkrvPlayground.open();
+      const hero = document.getElementById('ssmrvGarudaHero');
+      if (hero) hero.classList.remove('is-compact');
+      const btn = document.getElementById('ssmrvSplitToggle');
+      if (btn) btn.textContent = '▾';
+    });
+    document.getElementById('pgCheerBtn').addEventListener('click', () => {
+      if (window.nmkrvPlayground) window.nmkrvPlayground.cheer();
+    });
+    document.getElementById('pgResetCache').addEventListener('click', () => {
+      localStorage.removeItem('nmkrv_chatbot_session_v1');
+      location.reload();
+    });
+    document.querySelectorAll('[data-pg-query]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (window.nmkrvPlayground) window.nmkrvPlayground.askSample(btn.dataset.pgQuery);
+      });
+    });
+    document.getElementById('pgPlayAllAnims').addEventListener('click', () => {
+      if (window.nmkrvPlayground) window.nmkrvPlayground.runAllAnimations();
+    });
+    document.querySelectorAll('[data-anim-demo]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (window.nmkrvPlayground) window.nmkrvPlayground.demoAnimation(btn.dataset.animDemo);
+      });
+    });
+  </script>
+</body>
+</html>

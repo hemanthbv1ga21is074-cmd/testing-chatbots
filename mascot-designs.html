@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🦅 Garuda Mascot UI Designs — NMKRV College (Autonomous)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #172844;
+      --navy-deep: #0d1728;
+      --maroon: #7a1c3e;
+      --coral: #cf5d41;
+      --gold: #f3b743;
+      --cream: #faf6ef;
+      --green: #61ce70;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at 15% 15%, rgba(122, 28, 62, 0.25), transparent 45%),
+                  radial-gradient(circle at 85% 85%, rgba(243, 183, 67, 0.16), transparent 45%),
+                  var(--navy-deep);
+      color: #f8fafc;
+      min-height: 100vh;
+      padding: 20px 28px 32px;
+    }
+    .studio-top {
+      max-width: 1280px;
+      margin: 0 auto 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: rgba(23, 40, 68, 0.8);
+      border: 1px solid rgba(243, 183, 67, 0.3);
+      border-radius: 18px;
+      padding: 14px 20px;
+      backdrop-filter: blur(14px);
+    }
+    .studio-brand h1 { font-size: 20px; font-weight: 900; color: #ffffff; letter-spacing: -0.4px; }
+    .studio-brand p { font-size: 12.5px; color: #cbd5e1; margin-top: 2px; }
+    .outfit-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .outfit-label { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.7px; color: var(--gold); margin-right: 4px; }
+    .outfit-btn {
+      padding: 7px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(13,23,40,0.75); color: #e2e8f0; font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .outfit-btn:hover { border-color: var(--gold); color: #ffffff; }
+    .outfit-btn.active {
+      background: linear-gradient(135deg, var(--maroon), var(--coral));
+      border-color: var(--gold);
+      color: #ffffff;
+    }
+
+    .design-tabs {
+      max-width: 1280px;
+      margin: 0 auto 18px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .design-tab {
+      text-align: left; padding: 11px 13px; border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.14); background: rgba(23,40,68,0.65); color: #cbd5e1;
+      font-family: inherit; cursor: pointer; transition: all 0.2s ease;
+    }
+    .design-tab:hover { border-color: rgba(243,183,67,0.55); transform: translateY(-2px); }
+    .design-tab.active {
+      background: linear-gradient(135deg, rgba(122,28,62,0.34), rgba(23,40,68,0.95));
+      border-color: var(--gold); color: #ffffff;
+    }
+    .design-tab .t-num { font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.7px; color: var(--gold); margin-bottom: 3px; }
+    .design-tab .t-name { font-size: 13px; font-weight: 800; color: #ffffff; line-height: 1.25; }
+
+    .stage-panel {
+      display: none;
+      max-width: 1280px;
+      margin: 0 auto;
+      grid-template-columns: 420px 1fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+    .stage-panel.active { display: grid; }
+    .preview-card {
+      background: rgba(23,40,68,0.58); border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 22px; padding: 18px 20px 22px; display: flex; flex-direction: column; gap: 12px;
+    }
+    .preview-label { display: flex; align-items: center; justify-content: space-between; font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.7px; color: var(--gold); }
+    .preview-sub { font-size: 12.5px; color: #cbd5e1; line-height: 1.45; }
+
+    .web-mock {
+      flex: 1; min-height: 490px; background: linear-gradient(180deg, #faf8f5 0%, #f1efe9 100%);
+      border-radius: 16px; border: 1px solid rgba(255,255,255,0.22); position: relative; overflow: visible;
+      display: flex; flex-direction: column;
+    }
+    .web-mock-nav {
+      background: #ffffff; padding: 12px 16px; border-radius: 16px 16px 0 0;
+      display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 2px solid var(--gold); color: var(--navy); font-size: 11px; font-weight: 800;
+    }
+    .web-mock-hero {
+      background: linear-gradient(135deg, #172844 0%, #581838 100%);
+      padding: 22px 18px; color: #ffffff;
+    }
+    .web-mock-hero h3 { font-size: 15px; font-weight: 800; margin-bottom: 6px; }
+    .web-mock-hero p { font-size: 11.5px; color: #e2e8f0; line-height: 1.45; }
+    .web-mock-bars { padding: 18px; display: flex; flex-direction: column; gap: 10px; }
+    .mock-skeleton { height: 12px; border-radius: 6px; background: rgba(23,40,68,0.09); }
+    .launcher-anchor { position: absolute; bottom: 18px; right: 18px; z-index: 10; }
+
+    .open-canvas {
+      flex: 1; min-height: 560px; background: radial-gradient(circle at 50% 45%, rgba(243,183,67,0.08), transparent 60%), rgba(13,23,40,0.6);
+      border-radius: 16px; border: 1px dashed rgba(243,183,67,0.28);
+      display: flex; align-items: center; justify-content: center; padding: 48px 24px 20px; position: relative;
+    }
+
+    .bot-shell {
+      width: 405px; background: #ffffff; border-radius: 20px;
+      box-shadow: 0 26px 60px rgba(0,0,0,0.45), 0 0 0 1px rgba(23,40,68,0.14);
+      display: flex; flex-direction: column; overflow: hidden; color: var(--navy); position: relative;
+    }
+    .bot-head {
+      background: linear-gradient(135deg, #172844 0%, #581838 100%);
+      color: #ffffff; padding: 12px 15px; display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 2px solid var(--gold);
+    }
+    .bot-head-left { display: flex; align-items: center; gap: 10px; }
+    .bot-head-av { width: 40px; height: 40px; border-radius: 50%; background: #ffffff; border: 2px solid var(--gold); overflow: hidden; flex-shrink: 0; }
+    .bot-head-av img { width: 100%; height: 100%; object-fit: cover; object-position: 48% 12%; transform: scale(1.16); }
+    .bot-head-title { font-size: 14px; font-weight: 800; }
+    .bot-head-sub { font-size: 10.5px; color: #e2e8f0; display: flex; align-items: center; gap: 5px; margin-top: 1px; }
+    .dot-online { width: 7px; height: 7px; border-radius: 50%; background: var(--green); display: inline-block; }
+    .bot-head-btns { display: flex; gap: 6px; }
+    .head-pill { padding: 4px 8px; border-radius: 7px; background: rgba(255,255,255,0.14); border: 1px solid rgba(243,183,67,0.45); color: #ffffff; font-size: 10.5px; font-weight: 700; }
+    .bot-input-bar { padding: 10px 12px; background: #ffffff; border-top: 1px solid #e2e8f0; display: flex; align-items: center; gap: 8px; }
+    .bot-input-fake { flex: 1; height: 36px; border-radius: 999px; background: #f8fafc; border: 1px solid #cbd5e1; display: flex; align-items: center; padding: 0 14px; font-size: 12px; color: #64748b; }
+    .bot-send-fake { width: 36px; height: 36px; border-radius: 50%; background: var(--maroon); color: #ffffff; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 14px; }
+    .bot-msg-sample { display: flex; align-items: flex-start; gap: 8px; padding: 10px 12px; background: #f8fafc; }
+    .mini-av { width: 30px; height: 30px; border-radius: 50%; background: #fff; border: 1.5px solid var(--gold); overflow: hidden; flex-shrink: 0; }
+    .mini-av img { width: 100%; height: 100%; object-fit: cover; object-position: 48% 12%; transform: scale(1.15); }
+    .sample-bubble { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px 12px 12px 4px; padding: 9px 11px; font-size: 11.5px; line-height: 1.45; color: #1e293b; flex: 1; }
+    .sample-link { margin-top: 6px; padding-top: 6px; border-top: 1px dashed rgba(23,40,68,0.2); font-size: 10.5px; font-weight: 700; color: var(--maroon); }
+    .d2-chip { padding: 6px 10px; border-radius: 9px; background: #faf6ef; border: 1px solid rgba(122,28,62,0.3); color: var(--navy); font-size: 11px; font-weight: 700; }
+
+    /* DESIGN A: 3D Pop-Out Crown Header + Peeking Pill */
+    .da-launcher { display: inline-flex; flex-direction: column; align-items: center; }
+    .da-peek { width: 108px; height: auto; margin-bottom: -14px; position: relative; z-index: 3; filter: drop-shadow(0 6px 10px rgba(0,0,0,0.24)); }
+    .da-pill { background: #ffffff; color: var(--navy); border: 2px solid var(--maroon); border-radius: 999px; padding: 10px 18px; font-size: 12.5px; font-weight: 800; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 12px 26px rgba(23,40,68,0.28); }
+    .da-window { overflow: visible !important; margin-top: 34px; }
+    .da-crown-peek { position: absolute; top: -64px; left: 50%; transform: translateX(-50%); width: 120px; height: auto; z-index: 6; filter: drop-shadow(0 6px 12px rgba(0,0,0,0.32)); }
+    .da-window .bot-head { padding-top: 26px; border-radius: 20px 20px 0 0; }
+    .da-body { padding: 12px; background: #f8fafc; display: flex; flex-direction: column; gap: 10px; }
+    .da-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 12px; border-left: 4px solid var(--maroon); }
+    .da-card h4 { font-size: 13.5px; font-weight: 800; color: var(--navy); margin-bottom: 4px; }
+    .da-card p { font-size: 11.5px; color: #475569; line-height: 1.45; }
+    .da-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+
+    /* DESIGN B: Live Companion Side-Rail Stage */
+    .db-launcher { position: relative; width: 84px; height: 84px; border-radius: 50%; background: linear-gradient(135deg, #172844, #7a1c3e); border: 2.5px solid var(--gold); box-shadow: 0 12px 28px rgba(23,40,68,0.38); display: flex; align-items: flex-end; justify-content: center; overflow: visible; }
+    .db-launcher img { height: 108px; width: auto; object-fit: contain; margin-bottom: 4px; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.28)); }
+    .db-badge { position: absolute; top: -4px; right: -4px; background: var(--coral); color: #fff; border: 2px solid #fff; width: 24px; height: 24px; border-radius: 50%; font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+    .db-window { width: 550px; display: grid; grid-template-columns: 162px 1fr; overflow: hidden; }
+    .db-rail { background: linear-gradient(180deg, #172844 0%, #581838 100%); border-right: 2px solid var(--gold); padding: 14px 10px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; text-align: center; color: #fff; }
+    .db-speech { background: #fff; color: var(--navy); border: 1.5px solid var(--gold); border-radius: 12px; padding: 6px 8px; font-size: 10.5px; font-weight: 800; line-height: 1.3; }
+    .db-rail-img { height: 210px; width: auto; object-fit: contain; filter: drop-shadow(0 10px 18px rgba(0,0,0,0.42)); margin: 6px 0; }
+    .db-chat-col { display: flex; flex-direction: column; background: #f8fafc; }
+
+    /* DESIGN C: Mascot ID Card + Spotlight Story Bento */
+    .dc-launcher { width: 114px; background: #fff; border: 2px solid var(--maroon); border-radius: 18px; padding: 8px 8px 9px; text-align: center; box-shadow: 0 14px 32px rgba(23,40,68,0.3); display: flex; flex-direction: column; align-items: center; gap: 5px; }
+    .dc-card-img { height: 78px; width: auto; object-fit: contain; }
+    .dc-cta { width: 100%; background: var(--maroon); color: #fff; border-radius: 999px; padding: 4px 6px; font-size: 10.5px; font-weight: 800; }
+    .dc-stories { padding: 12px; background: linear-gradient(180deg, #faf6ef 0%, #ffffff 100%); display: flex; flex-direction: column; gap: 10px; }
+    .dc-top-garuda { display: flex; align-items: center; gap: 10px; background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 10px 12px; }
+    .dc-top-garuda img { height: 74px; width: auto; object-fit: contain; }
+    .dc-story-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .dc-story-card { background: #fff; border: 1px solid rgba(23,40,68,0.14); border-top: 3px solid var(--maroon); border-radius: 12px; padding: 9px 8px; text-align: center; }
+    .dc-story-card .s-ico { font-size: 18px; margin-bottom: 4px; }
+    .dc-story-card .s-title { font-size: 11px; font-weight: 800; color: var(--navy); }
+    .dc-story-card .s-sub { font-size: 10px; color: var(--maroon); font-weight: 700; margin-top: 2px; }
+
+    /* DESIGN D: Standing Sidekick + Split Banner */
+    .dd-launcher { display: flex; flex-direction: column; align-items: flex-end; }
+    .dd-stand-img { height: 132px; width: auto; object-fit: contain; margin-right: 18px; margin-bottom: -14px; position: relative; z-index: 2; filter: drop-shadow(0 8px 14px rgba(23,40,68,0.28)); }
+    .dd-pill-btn { background: linear-gradient(135deg, #172844, #581838); color: #fff; border: 2px solid var(--gold); border-radius: 999px; padding: 10px 18px; font-size: 12.5px; font-weight: 800; display: inline-flex; align-items: center; gap: 8px; position: relative; z-index: 3; }
+    .dd-split-banner { background: linear-gradient(135deg, #172844 0%, #581838 62%, #cf5d41 100%); padding: 14px 12px 12px; display: grid; grid-template-columns: 118px 1fr; gap: 10px; align-items: center; color: #fff; }
+    .dd-split-fig img { height: 134px; width: auto; object-fit: contain; filter: drop-shadow(0 8px 14px rgba(0,0,0,0.35)); }
+    .dd-grid-chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; margin-top: 8px; }
+    .dd-chip { background: rgba(255,255,255,0.14); border: 1px solid rgba(243,183,67,0.45); color: #fff; border-radius: 8px; padding: 5px 7px; font-size: 10.5px; font-weight: 700; text-align: center; }
+
+    @media (max-width: 1024px) {
+      .design-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stage-panel.active { grid-template-columns: 1fr; }
+      .db-window { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="studio-top">
+    <div class="studio-brand">
+      <h1>🦅 Garuda Mascot UI Designs — NMKRV College (Autonomous)</h1>
+      <p>Tailored for NMKRV Jayanagar (116+ Faculty, DST-FIST Science, M.Sc Data Science, Integrated B.Ed. &amp; DISHA Placements)</p>
+    </div>
+    <div class="outfit-bar">
+      <span class="outfit-label">NMKRV Garuda Outfit:</span>
+      <button type="button" class="outfit-btn active" data-outfit="maroon">Outfit A · Maroon &amp; Gold Varsity</button>
+      <button type="button" class="outfit-btn" data-outfit="executive">Outfit B · Executive Navy Blazer</button>
+      <button type="button" class="outfit-btn" data-outfit="classic">Outfit C · Classic RV Heritage Jersey</button>
+    </div>
+  </header>
+
+  <nav class="design-tabs">
+    <button type="button" class="design-tab active" data-design="A">
+      <div class="t-num">Design A · Recommended</div>
+      <div class="t-name">3D Pop-Out Crown Header + Peeking Pill</div>
+    </button>
+    <button type="button" class="design-tab" data-design="B">
+      <div class="t-num">Design B</div>
+      <div class="t-name">Live Companion Side-Rail Stage</div>
+    </button>
+    <button type="button" class="design-tab" data-design="C">
+      <div class="t-num">Design C</div>
+      <div class="t-name">Mascot ID Card + Spotlight Bento</div>
+    </button>
+    <button type="button" class="design-tab" data-design="D">
+      <div class="t-num">Design D</div>
+      <div class="t-name">Standing Sidekick + Split Hero Banner</div>
+    </button>
+  </nav>
+
+  <!-- DESIGN A -->
+  <section class="stage-panel active" id="panel-A">
+    <div class="preview-card">
+      <div class="preview-label"><span>Closed Launcher (Peeking Pill)</span><span>Design A</span></div>
+      <p class="preview-sub">Garuda peeks over a crisp white &amp; maroon NMKRV launcher pill in the bottom-right corner.</p>
+      <div class="web-mock">
+        <div class="web-mock-nav"><span>🏛️ NMKRV College (Autonomous)</span><span>UG · PG · DST-FIST · DISHA</span></div>
+        <div class="web-mock-hero">
+          <h3>NMKRV College (Autonomous), Jayanagar</h3>
+          <p>Est. 1973 · DST-FIST &amp; DBT-STAR College · Co-Educational Since 2025</p>
+        </div>
+        <div class="web-mock-bars"><div class="mock-skeleton" style="width:74%;"></div><div class="mock-skeleton" style="width:58%;"></div></div>
+        <div class="launcher-anchor">
+          <div class="da-launcher">
+            <img src="assets/garuda/garuda-peek.png" alt="Peeking Garuda" class="da-peek">
+            <div class="da-pill"><span class="dot-online"></span> Ask Garuda • NMKRV</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="preview-card">
+      <div class="preview-label"><span>Open Chatbot Widget (3D Pop-Out Crown Perch)</span><span>Distinct From RVCE &amp; SSMRV</span></div>
+      <p class="preview-sub">Garuda perches 3D-style on top of the gold border looking down into the 116-faculty &amp; programme guide.</p>
+      <div class="open-canvas">
+        <div class="bot-shell da-window">
+          <img src="assets/garuda/garuda-peek.png" alt="Crown Garuda" class="da-crown-peek">
+          <div class="bot-head">
+            <div class="bot-head-left">
+              <div class="bot-head-av"><img src="assets/garuda/outfit-nmkrv-maroon.png" alt="Garuda" class="js-outfit-head" onerror="this.src='assets/garuda/outfit-nmkrv-maroon.png'"></div>
+              <div>
+                <div class="bot-head-title">Garuda · NMKRV Autonomous ✓</div>
+                <div class="bot-head-sub"><span class="dot-online"></span> Online | Jayanagar 3rd Block</div>
+              </div>
+            </div>
+            <div class="bot-head-btns"><span class="head-pill">🦅 M</span><span class="head-pill">✕</span></div>
+          </div>
+          <div class="da-body">
+            <div class="da-card">
+              <h4>👋 Welcome to NMKRV College (Autonomous)!</h4>
+              <p>Explore UG/PG honours, M.Sc Data Science, Integrated B.Ed., DST-FIST labs &amp; 116+ faculty profiles:</p>
+              <div class="da-chips">
+                <span class="d2-chip">📚 UG &amp; PG Courses</span>
+                <span class="d2-chip">🔬 DST-FIST Science</span>
+                <span class="d2-chip">👩‍🏫 116+ Faculty</span>
+                <span class="d2-chip">💼 DISHA Placements</span>
+                <span class="d2-chip">🎓 Scholarships</span>
+                <span class="d2-chip">📍 Campus Map</span>
+              </div>
+            </div>
+            <div class="bot-msg-sample" style="padding:0; background:transparent;">
+              <div class="mini-av"><img src="assets/garuda/av-laptop.png" alt="Garuda"></div>
+              <div class="sample-bubble">
+                <b>Principal:</b> Dr. R. Suchithra — NMKRV Autonomous offers 25+ UG, PG, Integrated B.Ed. &amp; Ph.D. programmes.
+                <div class="sample-link">🌐 Official Page: nmkrv.edu.in ↗</div>
+              </div>
+            </div>
+          </div>
+          <div class="bot-input-bar">
+            <div class="bot-input-fake">Ask Garuda about B.Sc, BCA, M.Sc Data Science...</div>
+            <div class="bot-send-fake">➤</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DESIGN B -->
+  <section class="stage-panel" id="panel-B">
+    <div class="preview-card">
+      <div class="preview-label"><span>Closed Launcher (3D Pop-Out Emblem)</span><span>Design B</span></div>
+      <p class="preview-sub">Garuda rises 25% above a circular Royal Maroon &amp; Gold emblem badge.</p>
+      <div class="web-mock">
+        <div class="web-mock-nav"><span>🏛️ NMKRV College (Autonomous)</span><span>UG · PG · DST-FIST · DISHA</span></div>
+        <div class="web-mock-hero"><h3>NMKRV College (Autonomous), Jayanagar</h3><p>Est. 1973 · DST-FIST &amp; DBT-STAR College · Co-Educational Since 2025</p></div>
+        <div class="launcher-anchor"><div class="db-launcher"><img src="assets/garuda/outfit-nmkrv-maroon.png" alt="Garuda" class="js-outfit-full" onerror="this.src='assets/garuda/outfit-nmkrv-maroon.png'"><span class="db-badge">1</span></div></div>
+      </div>
+    </div>
+    <div class="preview-card">
+      <div class="preview-label"><span>Open Chatbot Widget (Live Companion Side-Rail)</span><span>Always-Visible Mascot</span></div>
+      <p class="preview-sub">Two-column card: Garuda stands in a live Maroon/Navy rail beside chat reacting to every science, faculty &amp; DISHA query.</p>
+      <div class="open-canvas">
+        <div class="bot-shell db-window">
+          <aside class="db-rail">
+            <div class="db-speech">"🔬 DST-FIST &amp; DBT-STAR Autonomous Campus!"</div>
+            <img src="assets/garuda/outfit-nmkrv-maroon.png" alt="Garuda" class="db-rail-img js-outfit-full" onerror="this.src='assets/garuda/outfit-nmkrv-maroon.png'">
+            <div style="font-size:10px; font-weight:800; color:var(--gold);">116+ Verified Faculty</div>
+          </aside>
+          <div class="db-chat-col">
+            <div class="bot-head">
+              <div class="bot-head-left"><div><div class="bot-head-title">NMKRV Assistant ✓</div><div class="bot-head-sub"><span class="dot-online"></span> Garuda Companion Active</div></div></div>
+              <div class="bot-head-btns"><span class="head-pill">✕</span></div>
+            </div>
+            <div class="bot-msg-sample" style="flex:1; flex-direction:column; gap:10px;">
+              <div style="display:flex; gap:8px; width:100%;">
+                <div class="mini-av"><img src="assets/garuda/av-welcome.png" alt="Garuda"></div>
+                <div class="sample-bubble">Welcome to <b>NMKRV College (Autonomous)</b>! Ask me about B.Sc, BCA, B.Com, M.Sc Data Science, or DISHA placements.</div>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:6px;"><span class="d2-chip">🔬 Sciences</span><span class="d2-chip">💻 BCA &amp; Data Sci</span><span class="d2-chip">👩‍🏫 Faculty</span><span class="d2-chip">💼 DISHA</span></div>
+            </div>
+            <div class="bot-input-bar"><div class="bot-input-fake">Type your question...</div><div class="bot-send-fake">➤</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DESIGN C -->
+  <section class="stage-panel" id="panel-C">
+    <div class="preview-card">
+      <div class="preview-label"><span>Closed Launcher (Mascot Mini ID Card)</span><span>Design C</span></div>
+      <p class="preview-sub">Clean rounded-square ID card launcher showing full Garuda and a Royal Maroon "Ask Garuda →" pill.</p>
+      <div class="web-mock">
+        <div class="web-mock-nav"><span>🏛️ NMKRV College (Autonomous)</span><span>UG · PG · DST-FIST · DISHA</span></div>
+        <div class="web-mock-hero"><h3>NMKRV College (Autonomous), Jayanagar</h3><p>Est. 1973 · DST-FIST &amp; DBT-STAR College · Co-Educational Since 2025</p></div>
+        <div class="launcher-anchor"><div class="dc-launcher"><div style="font-size:9.5px; font-weight:800; color:var(--navy); display:flex; align-items:center; gap:4px;"><span class="dot-online"></span> GARUDA AI</div><img src="assets/garuda/outfit-nmkrv-maroon.png" alt="Garuda" class="dc-card-img js-outfit-full" onerror="this.src='assets/garuda/outfit-nmkrv-maroon.png'"><div class="dc-cta">Ask Garuda →</div></div></div>
+      </div>
+    </div>
+    <div class="preview-card">
+      <div class="preview-label"><span>Open Chatbot Widget (Spotlight Bento Cards)</span><span>Academic Showcase</span></div>
+      <p class="preview-sub">Garuda highlights NMKRV's DST-FIST research grants, UG/PG honours, and 116+ faculty directory above quick chips.</p>
+      <div class="open-canvas">
+        <div class="bot-shell">
+          <div class="bot-head">
+            <div class="bot-head-left">
+              <div class="bot-head-av"><img src="assets/garuda/outfit-nmkrv-maroon.png" alt="Garuda" class="js-outfit-head" onerror="this.src='assets/garuda/outfit-nmkrv-maroon.png'"></div>
+              <div><div class="bot-head-title">Garuda · NMKRV Highlights ✓</div><div class="bot-head-sub"><span class="dot-online"></span> Autonomous Since 2005</div></div>
+            </div>
+            <div class="bot-head-btns"><span class="head-pill">🦅 M</span><span class="head-pill">✕</span></div>
+          </div>
+          <div class="dc-stories">
+            <div class="dc-top-garuda">
+              <img src="assets/garuda/outfit-nmkrv-maroon.png" alt="Garuda" class="js-outfit-full" onerror="this.src='assets/garuda/outfit-nmkrv-maroon.png'">
+              <div><div style="font-size:13.5px; font-weight:900; color:var(--navy);">Hey! I'm Garuda 🦅</div><div style="font-size:11px; color:#475569; margin-top:3px;">Tap an NMKRV highlight or ask anything below:</div></div>
+            </div>
+            <div class="dc-story-row">
+              <div class="dc-story-card"><div class="s-ico">🔬</div><div class="s-title">DST-FIST</div><div class="s-sub">₹1.1 Cr Science</div></div>
+              <div class="dc-story-card"><div class="s-ico">🎓</div><div class="s-title">Degrees</div><div class="s-sub">UG · PG · B.Ed</div></div>
+              <div class="dc-story-card"><div class="s-ico">👩‍🏫</div><div class="s-title">Faculty</div><div class="s-sub">116+ Profiles</div></div>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:6px;"><span class="d2-chip">💼 DISHA Placements</span><span class="d2-chip">📝 Admissions</span><span class="d2-chip">📍 Jayanagar Map</span></div>
+          </div>
+          <div class="bot-input-bar"><div class="bot-input-fake">Ask Garuda about NMKRV...</div><div class="bot-send-fake">➤</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DESIGN D -->
+  <section class="stage-panel" id="panel-D">
+    <div class="preview-card">
+      <div class="preview-label"><span>Closed Launcher (Standing Sidekick)</span><span>Design D</span></div>
+      <p class="preview-sub">Full-body Garuda stands above a Royal Maroon &amp; Navy pill launcher.</p>
+      <div class="web-mock">
+        <div class="web-mock-nav"><span>🏛️ NMKRV College (Autonomous)</span><span>UG · PG · DST-FIST · DISHA</span></div>
+        <div class="web-mock-hero"><h3>NMKRV College (Autonomous), Jayanagar</h3><p>Est. 1973 · DST-FIST &amp; DBT-STAR College · Co-Educational Since 2025</p></div>
+        <div class="launcher-anchor"><div class="dd-launcher"><img src="assets/garuda/outfit-nmkrv-maroon.png" alt="Garuda" class="dd-stand-img js-outfit-full" onerror="this.src='assets/garuda/outfit-nmkrv-maroon.png'"><div class="dd-pill-btn">🦅 Ask Garuda · NMKRV</div></div></div>
+      </div>
+    </div>
+    <div class="preview-card">
+      <div class="preview-label"><span>Open Chatbot Widget (Split Horizontal Hero Banner)</span><span>SSMRV Style</span></div>
+      <p class="preview-sub">Full-body Garuda anchors the top Navy-to-Maroon split banner beside 6 quick topic tiles.</p>
+      <div class="open-canvas">
+        <div class="bot-shell">
+          <div class="bot-head">
+            <div class="bot-head-left">
+              <div class="bot-head-av"><img src="assets/garuda/outfit-nmkrv-maroon.png" alt="Garuda" class="js-outfit-head" onerror="this.src='assets/garuda/outfit-nmkrv-maroon.png'"></div>
+              <div><div class="bot-head-title">Garuda · NMKRV ✓</div><div class="bot-head-sub"><span class="dot-online"></span> Online | Jayanagar</div></div>
+            </div>
+            <div class="bot-head-btns"><span class="head-pill">🦅 M</span><span class="head-pill">✕</span></div>
+          </div>
+          <div class="dd-split-banner">
+            <div class="dd-split-fig"><img src="assets/garuda/outfit-nmkrv-maroon.png" alt="Garuda" class="js-outfit-full" onerror="this.src='assets/garuda/outfit-nmkrv-maroon.png'"></div>
+            <div>
+              <h4 style="font-size:15px; font-weight:900; margin-bottom:3px;">Hi! I'm Garuda 👋</h4>
+              <p style="font-size:11px; color:#e2e8f0; line-height:1.35;">Explore 25+ UG/PG/B.Ed. programmes &amp; 116+ faculty.</p>
+              <div class="dd-grid-chips"><div class="dd-chip">📚 Courses</div><div class="dd-chip">🔬 Research</div><div class="dd-chip">👩‍🏫 Faculty</div><div class="dd-chip">💼 DISHA</div></div>
+            </div>
+          </div>
+          <div class="bot-msg-sample"><div class="mini-av"><img src="assets/garuda/av-welcome.png" alt="Garuda"></div><div class="sample-bubble">Welcome to <b>NMKRV College (Autonomous)</b>! How can I assist you today?<div class="sample-link">🌐 Official Page: nmkrv.edu.in ↗</div></div></div>
+          <div class="bot-input-bar"><div class="bot-input-fake">Ask Garuda about NMKRV...</div><div class="bot-send-fake">➤</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const OUTFIT_MAP = {
+      maroon: { full: 'assets/garuda/outfit-nmkrv-maroon.png', head: 'assets/garuda/outfit-nmkrv-maroon.png' },
+      executive: { full: 'assets/garuda/outfit-executive.png', head: 'assets/garuda/outfit-executive.png' },
+      classic: { full: 'assets/garuda/garuda-welcome.png', head: 'assets/garuda/garuda-welcome.png' }
+    };
+    function applyOutfit(key) {
+      const cfg = OUTFIT_MAP[key] || OUTFIT_MAP.maroon;
+      document.querySelectorAll('.js-outfit-full').forEach(i => { i.src = cfg.full; });
+      document.querySelectorAll('.js-outfit-head').forEach(i => { i.src = cfg.head; });
+      document.querySelectorAll('.outfit-btn').forEach(b => b.classList.toggle('active', b.dataset.outfit === key));
+    }
+    function selectDesign(letter) {
+      document.querySelectorAll('.design-tab').forEach(t => t.classList.toggle('active', t.dataset.design === String(letter)));
+      document.querySelectorAll('.stage-panel').forEach(p => p.classList.toggle('active', p.id === `panel-${letter}`));
+    }
+    document.querySelectorAll('.outfit-btn').forEach(b => b.addEventListener('click', () => applyOutfit(b.dataset.outfit)));
+    document.querySelectorAll('.design-tab').forEach(t => t.addEventListener('click', () => selectDesign(t.dataset.design)));
+    window.selectNmkrvDesign = selectDesign;
+    window.applyNmkrvOutfit = applyOutfit;
+  </script>
+</body>
+</html>
